@@ -1,0 +1,29 @@
+# Copy to config.yaml (cp config.example.yaml config.yaml) and edit. config.yaml is not tracked by git.
+
+cluster:
+  host: user@cluster.address         # ssh login. Leave empty ('') to use a local folder as "cluster" (tests)
+  cocoa: cocoa/Cocoa                 # Cocoa root on the cluster (relative to your cluster home, or absolute)
+  workdir:                           # this folder on the cluster, relative to its Cocoa root.
+                                     #   empty = same place as here (e.g. projects/myproject/runs)
+  conda_env: cocoa                   # conda environment with Cocoa on the cluster
+
+slurm:                               # resources of EACH run (one YAML = one array task)
+  job_name: cocoa
+  partition: ''                      # e.g. short,medium,long ('' = cluster default)
+  time: 4-00:00                      # wall time limit; resubmitting continues the chains (cobaya -r)
+  nodes: 1
+  ntasks_per_node: 4                 # MPI ranks = number of MCMC chains (or PolyChord workers)
+  cpus_per_task: 7                   # OpenMP threads of each rank (CAMB/CLASS)
+  mail_user: ''                      # e-mail for SLURM notices ('' = none)
+  mail_type: ALL
+  extra_sbatch: []                   # more #SBATCH options, e.g. ['--mem=32G', '--exclude=node01']
+  setup: []                          # shell lines run before Cobaya, e.g. ['module load openmpi']
+  mpirun: mpirun -n ${SLURM_NTASKS_PER_NODE} --bind-to none
+                                     # e.g. add '--mca btl tcp,self' if InfiniBand gives errors
+  cobaya_args: -r                    # -r: resume existing chains (needed to continue after the time limit)
+
+local:                               # folders here (relative to this folder)
+  yamls: yamls                       # your YAMLs (sub-folders allowed)
+  chains: chains                     # results copied from the cluster
+  logs: logs                         # SLURM logs copied from the cluster
+  posteriors: posteriors             # figures

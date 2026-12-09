@@ -1,0 +1,49 @@
+# Customization of the posterior plots (python plot_posteriors.py). Every key is optional.
+
+# ------------------------------------------------------------------ what is plotted by default
+# Default plots: one figure per "dataset" = runs whose YAMLs have the same file name, in any sub-folder
+# (yamls/lcdm/cmb_bao.yaml and yamls/mymodel/cmb_bao.yaml -> figure cmb_bao.png).
+default_plots: true
+cosmo_params: [H0, omegam, omegabh2, omegach2, ns, logA, tau, S8, mnu]   # shown when a run varies them
+model_params:            # null = automatic: the sampled parameters that are neither standard cosmology nor
+                         # likelihood nuisance parameters. Or a list, e.g. [w0, wa]
+exclude_params: []       # never shown in default plots
+min_samples: 500         # runs with fewer samples are left out of the default plots
+
+# ------------------------------------------------------------------ your own figures
+# Made by `python plot_posteriors.py` together with the default ones (or alone with --only-config).
+# Keys of each plot: name (file name), runs (as in --list); optional: params, colors, labels, title, filled
+# (true = all, false = none, default first run only), levels, burn, best_fit (stars), pdf.
+plots: []
+#  - name: mymodel_vs_lcdm
+#    runs: [mymodel/cmb_bao, lcdm/cmb_bao]
+#    params: [w0, H0, omegam, S8]
+#    labels: ['My model', '$\Lambda$CDM']
+#    title: 'CMB + BAO'
+#    pdf: true
+
+# ------------------------------------------------------------------ labels
+run_labels: {}           # run name -> legend label, e.g. {lcdm/cmb_bao: '$\Lambda$CDM'} (default: the run name)
+param_labels: {}         # parameter -> LaTeX label (without $), overrides the chains' labels, e.g. {H0: 'H_0'}
+
+# ------------------------------------------------------------------ periodic parameters
+periodic: {}             # parameter -> period: values folded into [0, period]; ticks in units of pi if the
+                         # period is 2 pi. e.g. {theta_i: 6.283185307179586}
+
+# ------------------------------------------------------------------ style
+colors: ['#4a78d0', '#4c9c98', '#c0392b', '#d18f00', '#7b4fa0', '#8c6d1f', '#3fa7c4']   # runs in order
+reference_color: k       # runs without model parameters (e.g. LCDM): this colour, 68% contour dashed
+fill_first: true         # first run filled, the others lines
+fill_alpha: 0.6
+levels: [0.68, 0.95]
+burn: 0.3                # MCMC burn-in fraction (nested samplers: 0)
+best_fit: true           # star = highest-posterior sample of each run, in every 2D panel
+tex: true                # LaTeX fonts (false = faster, no LaTeX needed)
+pdf: false               # also save PDFs
+dpi: 300
+panel_size: 2.1          # inches per parameter
+label_size: 18
+tick_size: 12
+legend_size: 16
+title_size: 20
+line_width: 1.8

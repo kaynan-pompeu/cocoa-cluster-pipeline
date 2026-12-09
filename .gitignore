@@ -1,0 +1,15 @@
+# machine/project specific
+config.yaml
+submissions.txt
+# results and outputs
+chains/
+logs/
+posteriors/*.png
+posteriors/*.pdf
+posteriors/jobs_table.md
+# your YAMLs (only the examples are part of the tool)
+yamls/*
+!yamls/examples/
+__pycache__/
+*.pyc
+*.backup_*

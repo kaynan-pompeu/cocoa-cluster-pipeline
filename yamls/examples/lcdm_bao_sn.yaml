@@ -1,0 +1,31 @@
+# Example run to test the pipeline: LCDM with DESI DR2 BAO + Pantheon+ SN, background only (minutes on 4 cores).
+# Paths are relative to the Cocoa root (Cobaya runs from there). `output:` is set by push_yamls.py.
+theory:
+  camb:
+    path: ./external_modules/code/CAMB
+    use_renames: true
+    extra_args:
+      num_massive_neutrinos: 1
+      nnu: 3.046
+likelihood:
+  bao.desi_dr2:
+    path: ./external_modules/data
+  sn.pantheonplus:
+    path: ./external_modules/data/sn_data
+params:
+  H0: {prior: {min: 50, max: 90}, ref: {dist: norm, loc: 68, scale: 1}, proposal: 0.5, latex: 'H_0'}
+  omegach2: {prior: {min: 0.01, max: 0.3}, ref: {dist: norm, loc: 0.12, scale: 0.005}, proposal: 0.003,
+             latex: '\Omega_\mathrm{c} h^2'}
+  omegabh2: {prior: {dist: norm, loc: 0.02218, scale: 0.00055}, ref: {dist: norm, loc: 0.02218, scale: 0.0002},
+             proposal: 0.0003, latex: '\Omega_\mathrm{b} h^2'}
+  As: 2.1e-9
+  ns: 0.965
+  tau: 0.055
+  mnu: 0.06
+  omegam: {latex: '\Omega_\mathrm{m}'}
+sampler:
+  mcmc:
+    Rminus1_stop: 0.02
+    max_tries: 10000
+    learn_proposal: true
+output: chains/example
