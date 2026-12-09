@@ -82,7 +82,7 @@ def model_params(run):
 
 
 def is_reference(run):
-    """a run without model parameters (e.g. LCDM): drawn in reference_color with its 68% contour dashed"""
+    """a run without model parameters (e.g. LCDM): drawn in reference_color with its outer (95%) contour dashed, 68% solid"""
     if S['model_params']:
         names = C.read_yaml(RUNS[run] + '.updated.yaml').get('params') or {}
         return not any(p in names for p in S['model_params'])
@@ -209,13 +209,13 @@ def triangle(runs, params=None, colors=None, labels=None, levels=None, filled=No
                     contour_colors=[colors[i] for i in order], contour_lws=1.3, param_limits=limits)
     periodic_ticks(g, params)
     refc = [matplotlib.colors.to_rgba(colors[i]) for i in range(len(runs)) if ref[i] and not fill[i]]
-    for ax in g.subplots.flat:                       # reference runs: 68% contour dashed
+    for ax in g.subplots.flat:                       # reference runs: outer contours dashed, 68% solid
         if ax is None:
             continue
         for cs in ax.collections:
             if isinstance(cs, matplotlib.contour.ContourSet) and len(cs.levels) >= 2 and len(cs.get_edgecolor()) \
                     and any(np.allclose(cs.get_edgecolor()[0][:3], c[:3]) for c in refc):
-                cs.set_linestyle(['solid'] * (len(cs.levels) - 1) + [(0, (4, 2.5))])
+                cs.set_linestyle([(0, (4, 2.5))] * (len(cs.levels) - 1) + ['solid'])
     if best:                                         # star at the highest-posterior sample of each run
         for i in order:
             s = samples[i]

@@ -32,7 +32,7 @@ periodic: {}             # parameter -> period: values folded into [0, period]; 
 
 # ------------------------------------------------------------------ style
 colors: ['#4a78d0', '#4c9c98', '#c0392b', '#d18f00', '#7b4fa0', '#8c6d1f', '#3fa7c4']   # runs in order
-reference_color: k       # runs without model parameters (e.g. LCDM): this colour, 68% contour dashed
+reference_color: k       # runs without model parameters (e.g. LCDM): this colour, 95% contour dashed, 68% solid
 fill_first: true         # first run filled, the others lines
 fill_alpha: 0.6
 levels: [0.68, 0.95]

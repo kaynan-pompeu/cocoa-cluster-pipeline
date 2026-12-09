@@ -39,7 +39,7 @@ Options of your own plot:
 - Parameters: the **model parameters** + the **cosmological parameters** in `cosmo_params` that the runs vary.
   Model parameters = sampled parameters that are neither standard cosmology nor nuisance parameters of a likelihood
   (read from each run's `.updated.yaml`); set `model_params:` to choose them yourself.
-- A run without model parameters (e.g. ΛCDM) is a **reference**: black, 68% contour dashed, drawn last.
+- A run without model parameters (e.g. ΛCDM) is a **reference**: black, 95% contour dashed (and 99.7% if plotted), 68% solid, drawn last.
   The first model run is filled, the others are lines.
 - ★ = best fit of each run in every 2D panel: its highest-posterior sample (after burn-in), not a minimization.
 - Runs with fewer than `min_samples` samples are left out. Unconverged runs are plotted, with a note.
